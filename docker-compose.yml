@@ -1,0 +1,27 @@
+services:
+  php-pqsql-policy:
+    container_name: php-pqsql-policy
+    user: "1000:1000"
+    build:
+      context: ./.docker
+      dockerfile: Dockerfile
+    ports:
+      - 8001:80
+    volumes:
+      - ./app:/var/www/html
+    env_file:
+      - .env
+  
+  php-pqsql-policy-database:
+    container_name: php-pqsql-policy-database
+    image: postgres
+    volumes:
+      - ./.docker/init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+    - 5432:5432
+    environment:
+        POSTGRES_DB: application
+        POSTGRES_USER: ${DB_ROOT_USER}
+        POSTGRES_PASSWORD: ${DB_ROOT_PASSWORD}
+    env_file:
+      - .env

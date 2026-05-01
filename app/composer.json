@@ -1,0 +1,11 @@
+{
+    "name": "app/application",
+    "version": "0.0.1",
+    "description": "Just learning",
+    "autoload": {
+        "psr-4": {
+            "App\\Application\\": "src/"
+        }
+    },
+    "require": {}
+}
